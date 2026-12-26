@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>G-Check小郡</title>
+
+<!-- ホーム画面に追加したときの名前とアイコン -->
+<meta name="apple-mobile-web-app-title" content="G-Check小郡">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#3A4656">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+
+<style>
+  html, body { margin: 0; height: 100%; background: #3A4656; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; }
+  iframe {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%; border: 0;
+    padding-top: env(safe-area-inset-top); box-sizing: border-box; background: #F6F7F9;
+  }
+  /* iPhone のホーム画面から開くと 100% はステータスバー分だけ短くなり、下に帯が残る。
+     100vh なら画面の端まで届く（Safari のタブで開いたときは従来どおり） */
+  @media (display-mode: standalone) {
+    html, body, iframe { height: 100vh; }
+  }
+  .fallback {
+    position: fixed; left: 0; right: 0; bottom: 0; text-align: center;
+    padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
+    font-size: 13px; color: #616e7c; background: rgba(244, 246, 248, .96); display: none;
+  }
+  .fallback a { color: #3A4656; }
+  .fallback.show { display: block; }
+</style>
+</head>
+<body>
+<iframe id="app" title="G-Check小郡 フロント業務(G)日報" allow="clipboard-write"></iframe>
+<div id="fallback" class="fallback">
+  画面が表示されない場合は <a id="direct" href="#" target="_blank" rel="noopener">こちらから開いてください</a>
+</div>
+
+<script>
+  // ===== 設定: Apps Script の「ウェブアプリ」の URL（…/exec で終わるもの）を入れてください =====
+  var APP_URL = 'https://script.google.com/macros/s/AKfycbwm1tMPT-WwUgYuKetzVF11zGnWo6ukI19L_hxBxM4IHi6jxK-TefWphauTOFiSKWON/exec';
+  // ==========================================================================================
+
+  var frame = document.getElementById('app');
+  frame.src = APP_URL;
+  document.getElementById('direct').href = APP_URL;
+
+  // 通信状況などで読み込みに時間がかかった場合だけ、直接開くリンクを出す
+  var loaded = false;
+  frame.addEventListener('load', function () { loaded = true; });
+  setTimeout(function () {
+    if (!loaded) document.getElementById('fallback').classList.add('show');
+  }, 10000);
+</script>
+</body>
+</html>
